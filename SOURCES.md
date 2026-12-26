@@ -25,4 +25,4 @@ No official outage feed is embedded. Seasonal notices, staff lists, tariff table
 
 ## Original design
 
-The landscape illustration, interface icons, layout and implementation are original to this concept. The SWEC wordmark is a conceptual typographic treatment, not an official logo asset. No utility photography or private customer data was copied.
+The landscape illustration, interface icons, layout and implementation are original to this concept. The green circular logo was supplied by the project owner; its exterior background was removed for transparent display. No utility photography or private customer data was copied.
