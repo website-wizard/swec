@@ -4,7 +4,7 @@ An independent, responsive redesign by Website Wizard, inspired by public inform
 
 ## Pages
 
-- Home: original landscape illustration, quick actions, cooperative overview.
+- Home: real power-line photography, quick actions, cooperative overview and expandable office details.
 - Billing: fictional balance, partial/full sample payments, review dialog, simulated decline, downloadable sample receipts.
 - Outages: fictional outage tickets, duplicate protection, status progression, open/resolved filters.
 - Member services: program summaries and searchable official resource directory.
@@ -31,6 +31,6 @@ No authentication, backend, payment processor, live utility data, or crew dispat
 
 Ticket status changes are manually triggered for demonstration. Never use this site to report an actual outage or make an actual payment. Official channels are linked prominently.
 
-The design uses original inline SVG artwork, local CSS and JavaScript, system fonts, keyboard-accessible controls, native confirmation dialogs, and reduced-motion support. No analytics or third-party assets.
+The design uses licensed Unsplash hero photography, local CSS and JavaScript, system fonts, keyboard-accessible controls, native confirmation dialogs, and reduced-motion support. No analytics. The hero photograph is loaded from images.unsplash.com.
 
 Public information is summarized, with detailed official materials linked instead of copied. See [SOURCES.md](SOURCES.md). Rates, program eligibility, and office availability must be verified with SWEC.

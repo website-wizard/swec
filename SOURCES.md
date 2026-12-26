@@ -26,3 +26,7 @@ No official outage feed is embedded. Seasonal notices, staff lists, tariff table
 ## Original design
 
 The landscape illustration, interface icons, layout and implementation are original to this concept. The green circular logo was supplied by the project owner; its exterior background was removed for transparent display. No utility photography or private customer data was copied.
+
+## Hero photograph
+
+Power lines and towers in a field at sunset, by Maxim Tolchinskiy: https://unsplash.com/photos/power-lines-and-towers-in-a-field-at-sunset-rZJCZeVntQI . Used under the Unsplash License (https://unsplash.com/license). Real stock photography; not represented as a photograph of SWEC infrastructure. Served from Unsplash with a CSS overlay and responsive crop. No AI-generated imagery is used in the current hero.
