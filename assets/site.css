@@ -44,3 +44,54 @@ dialog{background:#14241a;color:#f1f5ef}.ticket-steps .done{border-color:#4dcd91
 .neighborhood{display:grid;grid-template-columns:1fr 1.2fr;gap:8%;padding-block:65px}.office-info h2{font:42px Georgia,serif;margin:0}.office-info p,.office-list p{color:#cedad1;margin:12px 0;line-height:1.65}.office-info>a{color:#83dcb3}.office-info aside{margin-top:28px;border-left:4px solid var(--yellow);padding:14px 18px;background:#13291e}.office-info aside a{color:var(--yellow);white-space:nowrap}.office-list summary:after{margin-left:auto}.office-list details p{padding-bottom:12px}.footer-grid>div>a:not(.brand),.footer-grid>div>span,.footer-grid h3{font-size:14px}.page-intro h1{font:normal clamp(36px,5vw,60px) Georgia,serif}.page-intro .eyebrow{display:none}.page-intro{padding-bottom:12px}.panel{border-radius:10px}
 @media(max-width:930px){.site-header nav a{font-size:13px}.site-header nav{gap:14px}.brand small{font-size:9px}.shortcuts a{gap:8px}}
 @media(max-width:760px){.power-photo{inset:0}.power-photo img{object-position:70% 30%}.power-photo:after{background:linear-gradient(0deg,#032c20 0%,#032c20ee 30%,#032c2088 67%,transparent)}.power-hero-inner{min-height:490px;align-items:end;padding:145px 0 48px}.power-copy h1{font-size:clamp(31px,9.1vw,49px)}.power-lead{font-size:16px}.shortcuts .wrap{grid-template-columns:1fr 1fr;padding:8px 0}.shortcuts a{font-size:14px;padding:16px 0;flex-direction:column;gap:5px}.shortcuts a:nth-child(3){border-left:none}.shortcuts a:nth-child(n+3){border-top:1px solid #ccd5c7}.shortcuts svg{width:27px}.neighborhood{display:block;padding:38px 0}.office-list{margin-top:25px}.demo-strip{font-size:11px}.demo-strip .wrap{font-size:11px}.office-info h2{font-size:35px}}
+
+:root {
+  --surface:#142019;
+  --edge:#354b3f;
+  --radius:14px;
+  --pad:clamp(20px,3vw,36px);
+  --shadow:0 8px 26px #0002;
+  --muted:#b9cbbc;
+}
+html {scroll-padding-top:110px}
+.mast {position:sticky;top:0;z-index:10;background:var(--black);box-shadow:var(--shadow)}
+.site-header {min-height:76px}
+.site-header nav a:hover,footer a:hover {color:var(--yellow)}
+.entry,.portal-grid,.more-links {display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.entry {padding-block:36px 56px;max-width:920px}
+.entry>* , .portal-grid>* {min-width:0}
+.sample,.panel,.balance-card,.start-band,dialog {padding:var(--pad);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel {background:var(--surface);border-color:var(--edge)}
+.sample {background:linear-gradient(145deg,#00573c,#063326);color:white}
+.sample h2 {font-size:28px;color:var(--gold)}
+.sample dt {color:#c9e6d8;font-size:14px}
+.sample dd {margin:0 0 16px;font:bold 18px monospace}
+.sample button.secondary {background:transparent;border-color:#9bc9af}
+#login button {margin-top:24px}
+.balance-details {display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;font-size:14px}
+.balance-card .balance {scroll-margin-top:110px}
+.button,input,select,textarea,.amount-field,.menu-toggle {border-radius:8px}
+.button {font-size:15px}
+.field-help,.check-label,.payment-panel label:not(.check-label),form>label,.history-row small,.footer-grid p,.footer-bottom,.reset-demo {font-size:14px}
+.more-links {padding-block:20px;border-bottom:1px solid var(--edge);gap:12px}
+.more-links a {color:#91e0b5;font-weight:600}
+.shortcuts a:hover {background:#e4eddf}
+footer {border-top:3px solid var(--green)}
+.footer-grid>div>a:not(.brand){line-height:1.9}
+@media(prefers-reduced-motion:no-preference){
+  a,button,input,select,textarea,summary {transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s}
+}
+@media(min-width:761px){
+  .entry,.portal-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .more-links {display:flex;justify-content:center;gap:44px}
+  .portal-grid {align-items:start}
+}
+@media(max-width:760px){
+  .site-header nav {display:grid;grid-template-columns:1fr 1fr}
+  .site-header nav a {font-size:15px}
+  .page-intro {padding-top:28px}
+  .entry {gap:16px;padding-block:24px}
+  .entry label {margin-top:14px}
+  .sample dd {margin-bottom:8px}
+  .more-links {text-align:center}
+}

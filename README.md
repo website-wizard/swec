@@ -27,7 +27,7 @@ GitHub Pages: deploy the `main` branch, `/ (root)` directory. Relative links sup
 
 ## Demo boundaries
 
-No authentication, backend, payment processor, live utility data, or crew dispatch is connected. The sample account starts with a fictional $148.62 balance. All methods and locations are predefined fictional examples; card numbers and bank credentials are never collected. Payment and outage data is stored only in this browser's localStorage. No multi-user synchronization is provided. Private browsing or storage restrictions may prevent persistence. Use “Reset demo data” in the footer to clear sample data.
+No authentication, backend, payment processor, live utility data, or crew dispatch is connected. The sample account starts with a fictional $142.85 balance. All methods and locations are predefined fictional examples; card numbers and bank credentials are never collected. Only outage tickets use localStorage. Billing resets on reload or return, including browser history restoration. Use the sample credentials displayed in Demo Mode. No multi-user synchronization is provided. Private browsing or storage restrictions may prevent persistence. Use “Reset demo data” in the footer to clear sample data.
 
 Ticket status changes are manually triggered for demonstration. Never use this site to report an actual outage or make an actual payment. Official channels are linked prominently.
 

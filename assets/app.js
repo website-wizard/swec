@@ -1,15 +1,55 @@
-import {freshState,restoreState,amountInCents,validatePayment,pay,createTicket,advanceTicket,money,METHODS,STATUSES,LOCATIONS,ISSUES} from './model.js';
+import {freshState,restoreState,amountInCents,validatePayment,pay,createTicket,advanceTicket,money,METHODS,STATUSES,LOCATIONS,ISSUES} from './model.js?v=portal-1';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const KEY='swec-concept-v1';
 let state=freshState(), persistent=true, pending=null, toastTimer;
-try {state=restoreState(localStorage.getItem(KEY));} catch {persistent=false;}
+function readTickets(){
+  const raw=localStorage.getItem(KEY);
+  const {tickets}=restoreState(raw);
+  if(raw && raw.includes('"payments"')) localStorage.setItem(KEY,JSON.stringify({version:1,tickets}));
+  return tickets;
+}
+const login=$('#login');
+if(login){
+  const user=$('#account'), pass=$('#password');
+  const account=$('#example-user').textContent, password=$('#example-pass').textContent;
+  $('#fill-demo').onclick=()=>{
+    user.value=account;
+    pass.value=password;
+    $('#login-error').textContent='';
+    login.querySelector('button').focus();
+  };
+  login.onsubmit=e=>{
+    e.preventDefault();
+    if(user.value!==account || pass.value!==password){
+      $('#login-error').textContent='Use the account and password shown in Demo Mode.';
+      return;
+    }
+    login.reset();
+    $('#entry').hidden=true;
+    $('#bill').hidden=false;
+    $('[data-balance]').focus();
+  };
+  window.addEventListener('pageshow',e=>{
+    if(e.persisted){
+      $('#payment-dialog').close();
+      pending=null;
+      state=freshState();
+      $('#payment-success').hidden=true;
+      $('#payment-error').textContent='';
+      renderBilling();
+    }
+    $('#payment-form').reset();
+    login.reset();
+  });
+}
 const dateText = date => new Date(date).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
 const id = kind => `DEMO-${kind}-${crypto.randomUUID().toUpperCase()}`;
 const element=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
 function notify(text){clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,6000);}
-function current(){if(persistent){try{state=restoreState(localStorage.getItem(KEY));}catch{persistent=false;}}return state;}
-function save(next){state=next;if(persistent){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{persistent=false;notify('Browser storage is unavailable. Demo changes will last only while this page stays open.');}}}
+function current(){if(persistent){try{state.tickets=readTickets();}catch{persistent=false;}}return state;}
+function save(next){state=next;if(persistent){try{localStorage.setItem(KEY,JSON.stringify({version:1,tickets:state.tickets}));}catch{persistent=false;notify('Browser storage is unavailable. Demo changes will last only while this page stays open.');}}}
+current();
 if(!persistent)notify('Browser storage is unavailable. Demo data will last only while this page stays open.');
 const menu=$('.menu-toggle'), nav=$('#main-nav'), mobile=matchMedia('(max-width:760px)');
 function sizeMenu(){menu.hidden=!mobile.matches;nav.hidden=mobile.matches;menu.setAttribute('aria-expanded','false');}
@@ -35,17 +75,17 @@ function renderBilling(){
   if(!state.payments.length){history.append(element('p','No sample payments yet. Your receipts will appear here.','muted'));return;}
   for(const p of state.payments){const row=element('div',undefined,'history-row'), info=element('div');info.append(element('strong',`${money(p.cents)} · Demo payment`),element('small',`${dateText(p.date)} · ${METHODS[p.method]}`));const button=element('button','Download sample receipt','text-button');button.type='button';button.addEventListener('click',()=>receipt(p));row.append(info,button);history.append(row);}
 }
-$('#full-balance')?.addEventListener('click',()=>{current();renderBilling();$('#payment-amount').value=(state.balance/100).toFixed(2);});
+$('#full-balance')?.addEventListener('click',()=>{renderBilling();$('#payment-amount').value=(state.balance/100).toFixed(2);});
 $('#payment-form')?.addEventListener('submit',event=>{
   event.preventDefault();$('#payment-error').textContent='';$('#payment-success').hidden=true;
-  try{const cents=amountInCents($('#payment-amount').value),method=$('#payment-method').value;validatePayment(current(),cents,method);pending={cents,method,declined:$('#decline-payment').checked,id:id('PAY'),date:new Date().toISOString()};$('#review-amount').textContent=money(cents);$('#review-method').textContent=METHODS[method];$('#confirm-error').textContent='';$('#payment-dialog').showModal();}
+  try{const cents=amountInCents($('#payment-amount').value),method=$('#payment-method').value;validatePayment(state,cents,method);pending={cents,method,declined:$('#decline-payment').checked,id:id('PAY'),date:new Date().toISOString()};$('#review-amount').textContent=money(cents);$('#review-method').textContent=METHODS[method];$('#confirm-error').textContent='';$('#payment-dialog').showModal();}
   catch(error){$('#payment-error').textContent=error.message;renderBilling();}
 });
 $('#payment-dialog')?.addEventListener('close',()=>{pending=null;});
 $('#confirm-payment')?.addEventListener('click',()=>{
   if(!pending)return;
   const button=$('#confirm-payment');button.disabled=true;
-  try{const payment=pending;save(pay(current(),payment));pending=null;$('#payment-dialog').close();$('#payment-amount').value=(state.balance/100).toFixed(2);renderBilling();$('#payment-success').textContent=`Sample payment of ${money(payment.cents)} recorded. Remaining demo balance: ${money(state.balance)}. Your sample receipt is available below. No real funds were transferred.`;$('#payment-success').hidden=false;}
+  try{const payment=pending;state=pay(state,payment);pending=null;$('#payment-dialog').close();$('#payment-amount').value=(state.balance/100).toFixed(2);renderBilling();$('#payment-success').textContent=`Sample payment of ${money(payment.cents)} recorded. Remaining demo balance: ${money(state.balance)}. Your sample receipt is available below. No real funds were transferred.`;$('#payment-success').hidden=false;}
   catch(error){$('#payment-dialog').close();$('#payment-error').textContent=error.message;renderBilling();}
   finally{button.disabled=false;}
 });

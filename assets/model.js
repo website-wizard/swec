@@ -1,4 +1,4 @@
-export const INITIAL_BALANCE = 14862;
+export const INITIAL_BALANCE = 14285;
 export const STATUSES = ['Submitted', 'Investigating', 'Resolved'];
 export const LOCATIONS = {'sample-home':'Sample home', 'sample-business':'Sample business'};
 export const ISSUES = {'no-power':'No power', intermittent:'Intermittent power / blinking lights', 'outdoor-light':'Outdoor light not working'};
@@ -44,12 +44,9 @@ export function restoreState(raw) {
   if (!raw) return freshState();
   try {
     const s=JSON.parse(raw);
-    if(s.version!==1 || !Number.isSafeInteger(s.balance)||s.balance<0||s.balance>INITIAL_BALANCE||!Array.isArray(s.payments)||s.payments.length>100||!Array.isArray(s.tickets)||s.tickets.length>50) throw Error();
-    if(!s.payments.every(p=>validID(p.id)&&validDate(p.date)&&Number.isSafeInteger(p.cents)&&p.cents>0&&Object.hasOwn(METHODS,p.method))) throw Error();
-    if(s.payments.reduce((sum,p)=>sum+p.cents,0)+s.balance!==INITIAL_BALANCE) throw Error();
-    if(new Set(s.payments.map(p=>p.id)).size!==s.payments.length) throw Error();
+    if(s.version!==1 || !Array.isArray(s.tickets) || s.tickets.length>50) throw Error();
     if(!s.tickets.every(t=>validID(t.id)&&validDate(t.date)&&validDate(t.updated)&&Object.hasOwn(LOCATIONS,t.location)&&Object.hasOwn(ISSUES,t.type)&&typeof t.details==='string'&&t.details.length<=500&&Number.isInteger(t.status)&&t.status>=0&&t.status<=2)) throw Error();
     if(new Set(s.tickets.map(t=>t.id)).size!==s.tickets.length) throw Error();
-    return s;
+    return {...freshState(),tickets:s.tickets};
   } catch { return freshState(); }
 }
